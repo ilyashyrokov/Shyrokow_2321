@@ -1,5 +1,5 @@
-import app from './app.js';  // Используем import вместо require
-import { PORT } from './common/config.js'; // Импортируем порт из конфигурации
+import app from './app.js'; 
+import { PORT } from './common/config.js'; 
 
 app.listen(PORT, () => {
   console.log(`App is running on http://localhost:${PORT}`);

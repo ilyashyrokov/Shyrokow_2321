@@ -11,4 +11,4 @@ router.post('/', commentController.createComment);
 router.put('/:id', commentController.updateComment);
 router.delete('/:id', commentController.deleteComment);
 
-export default router; 
+export default router;

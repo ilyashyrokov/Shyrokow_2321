@@ -1,6 +1,12 @@
+import { Request, Response } from 'express';
 import userService from './user.service.js';
 
-const getAllUsers = (req, res) => {
+interface CreateUserRequestBody {
+  name: string;
+  email: string;
+}
+
+const getAllUsers = (req: Request, res: Response): Response => {
   const users = userService.getAllUsers();
 
   if (users.length === 0) {
@@ -10,8 +16,9 @@ const getAllUsers = (req, res) => {
   return res.status(200).json(users);
 };
 
-const getUserById = (req, res) => {
-  const user = userService.getUserById(req.params.id);
+const getUserById = (req: Request<{ id: string }>, res: Response): Response => {
+  const { id } = req.params;
+  const user = userService.getUserById(id);
 
   if (!user) {
     return res.status(404).json({ message: 'User not found' });
@@ -20,8 +27,9 @@ const getUserById = (req, res) => {
   return res.status(200).json(user);
 };
 
-const getUserPosts = (req, res) => {
-  const posts = userService.getUserPosts(req.params.id);
+const getUserPosts = (req: Request<{ id: string }>, res: Response): Response => {
+  const { id } = req.params;
+  const posts = userService.getUserPosts(id);
 
   if (!posts) {
     return res.status(404).json({ message: 'Posts not found' });
@@ -30,8 +38,9 @@ const getUserPosts = (req, res) => {
   return res.status(200).json(posts);
 };
 
-const getUserComments = (req, res) => {
-  const comments = userService.getUserComments(req.params.id);
+const getUserComments = (req: Request<{ id: string }>, res: Response): Response => {
+  const { id } = req.params;
+  const comments = userService.getUserComments(id);
 
   if (!comments) {
     return res.status(404).json({ message: 'Comments not found' });
@@ -40,7 +49,7 @@ const getUserComments = (req, res) => {
   return res.status(200).json(comments);
 };
 
-const createUser = (req, res) => {
+const createUser = (req: Request<{}, {}, CreateUserRequestBody>, res: Response): Response => {
   const { name, email } = req.body;
 
   if (!name || !email) {
@@ -48,11 +57,10 @@ const createUser = (req, res) => {
   }
 
   const user = userService.createNewUser(req.body);
-
   return res.status(201).json(user);
 };
 
-const updateUser = (req, res) => {
+const updateUser = (req: Request<{ id: string }>, res: Response): Response => {
   const { name, email } = req.body;
   const user = userService.updateUser(req.params.id, { name, email });
 
@@ -63,7 +71,7 @@ const updateUser = (req, res) => {
   return res.status(200).json(user);
 };
 
-const deleteUser = (req, res) => {
+const deleteUser = (req: Request<{ id: string }>, res: Response): Response => {
   const user = userService.deleteUser(req.params.id);
 
   if (!user) {

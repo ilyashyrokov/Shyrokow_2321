@@ -1,21 +1,17 @@
-import express from 'express';
+import express, { Application } from 'express';
 import userRouter from './users/user.router.js';
 import postRouter from './posts/post.router.js';
 import commentRouter from './comments/comment.router.js';
 
-const app = express();
+const app: Application = express();
+
 app.use(express.json());
 
-
-app.use('/users', userRouter);  
-app.use('/posts', postRouter); 
-app.use('/comments', commentRouter);  
+app.use('/users', userRouter);
+app.use('/posts', postRouter);
+app.use('/comments', commentRouter);
 
 export default app;
-
-
-
-
 
 
 // ```bash
